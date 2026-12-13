@@ -96,9 +96,11 @@ function PrivacyContent() {
         <h2>This website</h2>
         <p>
           The landing page uses self-hosted Umami for page views and coarse interactions such as link clicks, section
-          views, scroll depth and standard campaign labels. Tracking stays off when Global Privacy Control or Do Not Track
+          views, scroll depth and standard campaign labels. It also records heatmaps and session replays (clicks, scrolling
+          and page changes) with every input field masked. Umami runs on our own server in Switzerland; under the Swiss
+          Data Protection Act this needs no consent banner. Tracking stays off when Global Privacy Control or Do Not Track
           is enabled. It does not use cookies, local storage, persistent visitor identifiers or fingerprinting, and it
-          does not collect arbitrary query parameters or free-form input. This page and the terms page are not tracked.
+          does not collect free-form input. This page and the terms page are not tracked.
           The website is served by Cloudflare, which processes your IP address to deliver it.
         </p>
       </section>

@@ -67,4 +67,23 @@
   if (privacySignalEnabled && typeof window.umami?.track === "function") {
     window.umami.track((properties) => ({ ...properties, url: analyticsUrl, title: document.title }));
   }
+
+  // Heatmaps and session replay: Umami's recorder.js, added once the page has loaded and the browser is idle so it
+  // does not compete with rendering. Inputs are masked and sampling is set on the Umami server. Not on other hosts,
+  // not with DNT or GPC, and not inside Umami's heatmap view, which shows the live page in an iframe.
+  if (privacySignalEnabled && window.location.hostname === "tagvico.arturf.ch" && window.self === window.top) {
+    const addRecorder = () => {
+      const recorder = document.createElement("script");
+      recorder.async = true;
+      recorder.src = "https://umami.arturf.ch/recorder.js";
+      recorder.setAttribute("data-website-id", "32125e56-263c-42ee-a556-a2f2867a9b94");
+      document.head.appendChild(recorder);
+    };
+    // Safari has no requestIdleCallback; a short delay after `load` does the same job there.
+    const whenIdle = () => (typeof window.requestIdleCallback === "function"
+      ? window.requestIdleCallback(addRecorder, { timeout: 4000 })
+      : window.setTimeout(addRecorder, 1500));
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  }
 })();
