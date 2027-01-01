@@ -25,7 +25,7 @@ export function Home() {
               <a className="button button-primary" href="#install" {...track('get-started', 'hero', 'install')}>Get started</a>
               <a className="text-link" href={links.docs} {...track('docs-open', 'hero', 'docs')}>Read the docs <Arrow /></a>
             </div>
-            <p className="hero-meta">Version 3.5. MIT licence. One Docker container.</p>
+            <p className="hero-meta">Version 3.6. MIT licence. One Docker container.</p>
             <Shot name="chat" priority />
           </div>
         </section>

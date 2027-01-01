@@ -9,7 +9,7 @@ export const links = {
 
 export const composeSnippet = `services:
   tagvico-ai:
-    image: ghcr.io/arturict/tagvico-ai:3.5.0
+    image: ghcr.io/arturict/tagvico-ai:3.6.0
     container_name: tagvico-ai
     restart: unless-stopped
     cap_drop:
@@ -40,7 +40,7 @@ docker run -d \\
   -e TAGVICO_AI_BIND_ADDRESS=127.0.0.1 \\
   -e TAGVICO_TELEMETRY_ENDPOINT=https://telemetry.tagvico.arturf.ch/v1/heartbeat \\
   -v tagvico_ai_data:/app/data \\
-  ghcr.io/arturict/tagvico-ai:3.5.0
+  ghcr.io/arturict/tagvico-ai:3.6.0
 `;
 
 export const alts = {
