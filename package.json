@@ -1,6 +1,6 @@
 {
   "name": "tagvico-ai-site",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": false,
   "description": "Landing page for Tagvico, a self-hosted companion for Paperless-ngx.",
   "scripts": {
